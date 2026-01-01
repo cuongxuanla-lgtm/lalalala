@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLearn - Sáng Tạo Số - Kiến Tạo Xanh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2E8B57;
+            --secondary-green: #3CB371;
+            --light-green: #90EE90;
+            --eco-blue: #1E90FF;
+            --earth-brown: #8B4513;
+            --sun-yellow: #FFD700;
+            --warning-red: #FF6B6B;
+            --success-green: #28A745;
+            
+            --text-dark: #2F4F4F;
+            --text-light: #F8F8FF;
+            --background: #FAFFFA;
+            --card-bg: #FFFFFF;
+            --shadow: rgba(46, 139, 87, 0.1);
+            
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FAFFFA 0%, #F0FFF0 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-green), var(--eco-blue));
+            color: white;
+            padding: 1.5rem 0;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: 0 4px 12px var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--sun-yellow);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 5px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 20px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .tab:hover {
+            background: var(--light-green);
+        }
+
+        .tab.active {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* ===== MAIN CONTENT AREAS ===== */
+        .content-area {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-area.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(46, 139, 87, 0.2);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin: 10px 0;
+        }
+
+        .progress-container {
+            margin: 30px 0;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--light-green), var(--primary-green));
+            border-radius: 10px;
+            transition: width 1s ease;
+            width: 0%;
+        }
+
+        /* ===== LESSONS ===== */
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .lesson-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(46, 139, 87, 0.15);
+        }
+
+        .lesson-card.completed {
+            border-left-color: var(--success-green);
+        }
+
+        .lesson-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-green);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .lesson-content {
+            margin-top: 15px;
+        }
+
+        .theory-section {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px var(--shadow);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .example-box {
+            background: #f8fff8;
+            border-left: 4px solid var(--primary-green);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+
+        /* ===== EXERCISES ===== */
+        .exercise-container {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .question {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #e9f7ef;
+            border-color: var(--light-green);
+        }
+
+        .option.selected {
+            background: #d4edda;
+            border-color: var(--success-green);
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: var(--success-green);
+            animation: pulse 0.5s;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: var(--warning-red);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .explanation {
+            background: #f8fff8;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            border-left: 4px solid var(--primary-green);
+            display: none;
+        }
+
+        /* ===== QUIZ SYSTEM ===== */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .timer {
+            display: inline-block;
+            background: var(--primary-green);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .quiz-progress {
+            margin: 30px 0;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--eco-blue);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #1c7ae6;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* ===== CHATBOT ===== */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(46, 139, 87, 0.3);
+            transition: var(--transition);
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .chat-header {
+            background: var(--primary-green);
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+
+        .bot-message {
+            background: #f0f0f0;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            background: var(--primary-green);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        /* ===== BADGES ===== */
+        .badges-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            text-align: center;
+            padding: 20px 10px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 3px 10px var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .badge:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--sun-yellow);
+        }
+
+        .badge.locked {
+            opacity: 0.5;
+        }
+
+        .badge.locked i {
+            color: #ccc;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                min-width: 100%;
+            }
+            
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chatbot-window {
+                width: calc(100vw - 60px);
+                height: 400px;
+                right: -15px;
+            }
+            
+            .stat-card h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ===== UTILITIES ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .p-20 {
+            padding: 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid var(--success-green);
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid var(--eco-blue);
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--light-green), var(--primary-green));
+            color: white;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <div>
+                        <h1>EcoLearn</h1>
+                        <span>Sáng Tạo Số - Kiến Tạo Xanh</span>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <div class="user-greeting">Xin chào, <span id="userName">Học sinh</span>!</div>
+                    <div class="current-badge">
+                        <i class="fas fa-medal"></i>
+                        <span id="currentBadge">Seed Planter</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- NAVIGATION TABS -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('dashboard')">
+                <i class="fas fa-home"></i> Dashboard
+            </div>
+            <div class="tab" onclick="switchTab('lessons')">
+                <i class="fas fa-book"></i> Bài Học
+            </div>
+            <div class="tab" onclick="switchTab('exercises')">
+                <i class="fas fa-pen"></i> Bài Tập
+            </div>
+            <div class="tab" onclick="switchTab('quizzes')">
+                <i class="fas fa-clipboard-check"></i> Kiểm Tra
+            </div>
+            <div class="tab" onclick="switchTab('badges')">
+                <i class="fas fa-trophy"></i> Huy Hiệu
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="content-area active">
+            <h2><i class="fas fa-chart-line"></i> Bảng Điều Khiển Học Tập</h2>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3 id="totalPoints">0</h3>
+                    <p>Điểm Xanh tích lũy</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3 id="completedLessons">0/15</h3>
+                    <p>Bài học đã hoàn thành</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3 id="averageScore">0%</h3>
+                    <p>Điểm trung bình</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3 id="studyTime">0h</h3>
+                    <p>Thời gian học tập</p>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <h3>Tiến độ khóa học</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="courseProgress"></div>
+                </div>
+                <div class="text-center" id="progressText">0% hoàn thành</div>
+            </div>
+
+            <div class="alert alert-info">
+                <i class="fas fa-lightbulb"></i>
+                <strong>Mẹo học tập:</strong> Hãy hoàn thành ít nhất 3 bài tập mỗi ngày và ôn tập lại kiến thức cũ hàng tuần!
+            </div>
+
+            <div class="text-center mt-20">
+                <button class="btn btn-primary" onclick="switchTab('lessons')">
+                    <i class="fas fa-play"></i> Tiếp tục học tập
+                </button>
+            </div>
+        </div>
+
+        <!-- LESSONS -->
+        <div id="lessons" class="content-area">
+            <h2><i class="fas fa-book-open"></i> Danh sách bài học</h2>
+            <p class="mb-20">Chọn bài học để bắt đầu. Mỗi bài học bao gồm lý thuyết và bài tập thực hành.</p>
+            
+            <div class="lessons-grid" id="lessonsList">
+                <!-- Bài học sẽ được tạo động bằng JavaScript -->
+            </div>
+            
+            <div id="lessonContent" class="hidden">
+                <button class="btn btn-outline mb-20" onclick="showLessonsList()">
+                    <i class="fas fa-arrow-left"></i> Quay lại danh sách
+                </button>
+                <div id="lessonDetails"></div>
+            </div>
+        </div>
+
+        <!-- EXERCISES -->
+        <div id="exercises" class="content-area">
+            <h2><i class="fas fa-pen-fancy"></i> Bài Tập Luyện Tập</h2>
+            <p>Chọn bài tập theo chủ đề hoặc làm bài tập ngẫu nhiên.</p>
+            
+            <div class="exercise-filters mb-20">
+                <button class="btn btn-outline" onclick="loadExercise('bai1')">
+                    Bài 1: Tổng quan
+                </button>
+                <button class="btn btn-outline" onclick="loadExercise('bai2')">
+                    Bài 2: Lập trình Scratch
+                </button>
+                <button class="btn btn-outline" onclick="loadRandomExercise()">
+                    <i class="fas fa-random"></i> Bài tập ngẫu nhiên
+                </button>
+            </div>
+            
+            <div id="exerciseContainer"></div>
+        </div>
+
+        <!-- QUIZZES -->
+        <div id="quizzes" class="content-area">
+            <h2><i class="fas fa-clipboard-list"></i> Hệ Thống Kiểm Tra</h2>
+            
+            <div class="quiz-types mb-20">
+                <div class="stat-card" onclick="startQuiz('lesson1')" style="cursor: pointer;">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>15 Bài</h3>
+                    <p>Kiểm tra từng bài</p>
+                </div>
+                
+                <div class="stat-card" onclick="startQuiz('midterm')" style="cursor: pointer;">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Giữa kỳ</h3>
+                    <p>35 câu - 60 phút</p>
+                </div>
+                
+                <div class="stat-card" onclick="startQuiz('final')" style="cursor: pointer;">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Cuối kỳ</h3>
+                    <p>40 câu - 90 phút</p>
+                </div>
+            </div>
+            
+            <div id="quizContainer" class="quiz-container hidden"></div>
+            
+            <div id="quizResults" class="hidden">
+                <div class="score-display">
+                    <div class="score-circle" id="finalScore">0</div>
+                    <h2>Kết quả bài kiểm tra</h2>
+                    <p>Điểm Xanh nhận được: <span id="greenPointsEarned">+0</span> 🌱</p>
+                    <p id="resultMessage"></p>
+                    <button class="btn btn-primary mt-20" onclick="resetQuiz()">
+                        <i class="fas fa-redo"></i> Làm bài khác
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BADGES -->
+        <div id="badges" class="content-area">
+            <h2><i class="fas fa-award"></i> Huy Hiệu Thành Tích</h2>
+            <p>Thu thập huy hiệu bằng cách hoàn thành bài học và tích lũy Điểm Xanh!</p>
+            
+            <div class="badges-container" id="badgesList">
+                <!-- Huy hiệu sẽ được tạo động -->
+            </div>
+            
+            <div class="alert alert-success mt-20">
+                <i class="fas fa-trophy"></i>
+                <strong>Thử thách:</strong> Thu thập đủ 10 huy hiệu để trở thành "Sustainability Master"!
+            </div>
+        </div>
+
+        <!-- ECOBOT CHATBOT -->
+        <div class="chatbot-container">
+            <button class="chatbot-toggle" onclick="toggleChatbot()">
+                <i class="fas fa-robot"></i>
+            </button>
+            <div class="chatbot-window" id="chatbotWindow">
+                <div class="chat-header">
+                    <i class="fas fa-robot"></i>
+                    <h3>EcoBot - Trợ lý học tập</h3>
+                </div>
+                <div class="chat-body" id="chatBody">
+                    <div class="message bot-message">
+                        Xin chào! Tôi là EcoBot, trợ lý học tập của bạn. Tôi có thể giúp gì cho bạn hôm nay?
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Nhập câu hỏi của bạn..." onkeypress="handleChatInput(event)">
+                    <button class="btn btn-primary" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        // ===== BIẾN TOÀN CỤC =====
+        let userData = {
+            name: "Học sinh",
+            points: 0,
+            completedLessons: [],
+            scores: {},
+            badges: ["Seed Planter"],
+            studyTime: 0,
+            currentLesson: null,
+            currentExercise: null
+        };
+
+        let lessons = {};
+        let exercises = {};
+        let quizzes = {};
+        let currentQuiz = null;
+        let quizAnswers = [];
+        let quizTimer = null;
+        let quizTimeLeft = 0;
+
+        // ===== KHỞI TẠO HỆ THỐNG =====
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSystem();
+            loadLessons();
+            loadExercises();
+            loadQuizzes();
+            updateDashboard();
+            renderBadges();
+            
+            // Lưu dữ liệu mỗi 30 giây
+            setInterval(saveUserData, 30000);
+            
+            // Cập nhật thời gian học
+            setInterval(() => {
+                userData.studyTime += 1;
+                document.getElementById('studyTime').textContent = userData.studyTime + 'h';
+            }, 3600000); // Mỗi giờ
+        });
+
+        // ===== HỆ THỐNG BÀI HỌC =====
+        function initializeSystem() {
+            // Khôi phục dữ liệu user từ localStorage
+            const savedData = localStorage.getItem('ecoLearnUserData');
+            if (savedData) {
+                userData = JSON.parse(savedData);
+            }
+            
+            // Cập nhật giao diện
+            document.getElementById('userName').textContent = userData.name;
+            document.getElementById('currentBadge').textContent = userData.badges[userData.badges.length - 1];
+        }
+
+        function saveUserData() {
+            localStorage.setItem('ecoLearnUserData', JSON.stringify(userData));
+        }
+
+        function switchTab(tabId) {
+            // Ẩn tất cả các tab
+            document.querySelectorAll('.content-area').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Bỏ active tất cả tab buttons
+            document.querySelectorAll('.tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Hiện tab được chọn
+            document.getElementById(tabId).classList.add('active');
+            
+            // Active tab button tương ứng
+            document.querySelectorAll('.tab').forEach(btn => {
+                if (btn.textContent.includes(tabId.charAt(0).toUpperCase() + tabId.slice(1))) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Đóng chatbot nếu đang mở
+            document.getElementById('chatbotWindow').classList.remove('active');
+        }
+
+        // ===== QUẢN LÝ BÀI HỌC =====
+        function loadLessons() {
+            lessons = {
+                lesson1: {
+                    title: "Bài 1: Giới thiệu về Sáng tạo số và Bảo vệ môi trường",
+                    description: "Khám phá khái niệm cơ bản về sáng tạo số và ứng dụng vào bảo vệ môi trường",
+                    content: `
+                        <div class="theory-section">
+                            <h3><i class="fas fa-graduation-cap"></i> Lý thuyết</h3>
+                            <p><strong>Sáng tạo số</strong> là việc sử dụng công nghệ số (máy tính, phần mềm, ứng dụng) để tạo ra các sản phẩm, giải pháp mới.</p>
+                            <p><strong>Kiến tạo xanh</strong> là áp dụng những sáng tạo đó vào việc bảo vệ môi trường, phát triển bền vững.</p>
+                            
+                            <div class="example-box">
+                                <h4><i class="fas fa-lightbulb"></i> Ví dụ thực tế:</h4>
+                                <ul>
+                                    <li>Ứng dụng "Green Map" giúp tìm điểm phân loại rác</li>
+                                    <li>Game "Eco Warrior" dạy trẻ em về tiết kiệm năng lượng</li>
+                                    <li>Cảm biến IoT theo dõi chất lượng không khí</li>
+                                </ul>
+                            </div>
+                            
+                            <h4>Lợi ích kép:</h4>
+                            <ol>
+                                <li>Phát triển kỹ năng công nghệ</li>
+                                <li>Góp phần bảo vệ Trái Đất</li>
+                                <li>Tạo thói quen sống xanh</li>
+                            </ol>
+                            
+                            <h4>Công nghệ áp dụng:</h4>
+                            <ul>
+                                <li>Lập trình Scratch, Python</li>
+                                <li>Thiết kế đồ họa Canva</li>
+                                <li>Phát triển ứng dụng đơn giản</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="alert alert-success">
+                            <i class="fas fa-seedling"></i>
+                            <strong>Mẹo học:</strong> Hãy nghĩ về một vấn đề môi trường ở trường bạn và cách giải quyết bằng công nghệ!
+                        </div>
+                    `,
+                    duration: "30 phút",
+                    points: 100,
+                    isCompleted: userData.completedLessons.includes('lesson1')
+                },
+                lesson2: {
+                    title: "Bài 2: Lập trình Scratch - Tạo game 'Dọn rác biển'",
+                    description: "Học lập trình cơ bản qua việc tạo game bảo vệ môi trường",
+                    content: "Nội dung bài 2...",
+                    duration: "45 phút",
+                    points: 150,
+                    isCompleted: userData.completedLessons.includes('lesson2')
+                }
+                // Thêm các bài học khác...
+            };
+
+            // Render danh sách bài học
+            const lessonsList = document.getElementById('lessonsList');
+            lessonsList.innerHTML = '';
+            
+            for (const [id, lesson] of Object.entries(lessons)) {
+                const lessonCard = document.createElement('div');
+                lessonCard.className = `lesson-card ${lesson.isCompleted ? 'completed' : ''}`;
+                lessonCard.innerHTML = `
+                    <div class="lesson-badge">${lesson.duration}</div>
+                    <h3>${lesson.title}</h3>
+                    <p>${lesson.description}</p>
+                    <div class="lesson-content">
+                        <p><i class="fas fa-coins"></i> Điểm Xanh: <strong>${lesson.points}</strong></p>
+                        <p><i class="fas fa-check-circle ${lesson.isCompleted ? 'text-success' : 'text-muted'}"></i> 
+                        ${lesson.isCompleted ? 'Đã hoàn thành' : 'Chưa hoàn thành'}</p>
+                    </div>
+                `;
+                lessonCard.onclick = () => openLesson(id);
+                lessonsList.appendChild(lessonCard);
+            }
+        }
+
+        function openLesson(lessonId) {
+            const lesson = lessons[lessonId];
+            userData.currentLesson = lessonId;
+            
+            document.getElementById('lessonsList').classList.add('hidden');
+            document.getElementById('lessonContent').classList.remove('hidden');
+            
+            document.getElementById('lessonDetails').innerHTML = `
+                <h2>${lesson.title}</h2>
+                <div>${lesson.content}</div>
+                
+                <div class="exercise-container mt-20">
+                    <h3><i class="fas fa-pen"></i> Bài tập kèm theo</h3>
+                    <div id="lessonExercises"></div>
+                </div>
+                
+                <div class="text-center mt-20">
+                    <button class="btn btn-primary" onclick="completeLesson('${lessonId}')">
+                        <i class="fas fa-check"></i> Đánh dấu đã hoàn thành
+                    </button>
+                    <button class="btn btn-secondary" onclick="startQuiz('${lessonId}')">
+                        <i class="fas fa-clipboard-check"></i> Làm bài kiểm tra
+                    </button>
+                </div>
+            `;
+            
+            loadLessonExercises(lessonId);
+        }
+
+        function showLessonsList() {
+            document.getElementById('lessonsList').classList.remove('hidden');
+            document.getElementById('lessonContent').classList.add('hidden');
+        }
+
+        function completeLesson(lessonId) {
+            if (!userData.completedLessons.includes(lessonId)) {
+                userData.completedLessons.push(lessonId);
+                userData.points += lessons[lessonId].points;
+                
+                // Cập nhật badge nếu đủ điểm
+                updateBadges();
+                
+                // Cập nhật giao diện
+                updateDashboard();
+                loadLessons();
+                
+                // Hiện thông báo
+                alert(`🎉 Chúc mừng! Bạn đã hoàn thành ${lessons[lessonId].title} và nhận được ${lessons[lessonId].points} Điểm Xanh!`);
+            }
+        }
+
+        // ===== HỆ THỐNG BÀI TẬP =====
+        function loadExercises() {
+            exercises = {
+                bai1: [
+                    {
+                        id: 1,
+                        type: "mcq",
+                        question: "Sáng tạo số là gì?",
+                        options: [
+                            "Vẽ tranh về thiên nhiên",
+                            "Sử dụng công nghệ để tạo giải pháp mới",
+                            "Trồng cây xanh",
+                            "Đi bộ thay vì đi xe"
+                        ],
+                        correct: 1,
+                        explanation: "Sáng tạo số liên quan đến việc sử dụng công nghệ, kỹ thuật số để tạo ra các giải pháp mới."
+                    },
+                    {
+                        id: 2,
+                        type: "truefalse",
+                        question: "Học sinh THCS không thể tham gia sáng tạo số.",
+                        correct: false,
+                        explanation: "Học sinh THCS hoàn toàn có thể tham gia sáng tạo số thông qua các công cụ đơn giản như Scratch, Canva..."
+                    },
+                    {
+                        id: 3,
+                        type: "fillblank",
+                        question: "______ số là dùng công nghệ để tạo ra cái mới.",
+                        correct: "Sáng tạo",
+                        explanation: "Đáp án đúng là 'Sáng tạo' - Sáng tạo số là sử dụng công nghệ để sáng tạo."
+                    }
+                ],
+                bai2: [
+                    // Bài tập bài 2
+                ]
+            };
+        }
+
+        function loadExercise(lessonId) {
+            const exerciseList = exercises[lessonId];
+            if (!exerciseList) return;
+            
+            let html = `<h3>Bài tập ${lessonId.toUpperCase()}</h3>`;
+            
+            exerciseList.forEach((ex, index) => {
+                html += `
+                    <div class="exercise-container" id="ex-${index}">
+                        <div class="exercise-header">
+                            <span>Câu ${index + 1}</span>
+                            <span class="badge">${ex.type === 'mcq' ? 'Trắc nghiệm' : ex.type === 'truefalse' ? 'Đúng/Sai' : 'Điền từ'}</span>
+                        </div>
+                        
+                        <div class="question">${ex.question}</div>
+                        
+                        <div class="options">
+                            ${ex.type === 'mcq' ? renderMCQOptions(ex, index) : 
+                              ex.type === 'truefalse' ? renderTrueFalseOptions(ex, index) :
+                              renderFillBlank(ex, index)}
+                        </div>
+                        
+                        <button class="btn btn-outline btn-sm" onclick="checkAnswer(${index}, '${lessonId}')">
+                            <i class="fas fa-check"></i> Kiểm tra đáp án
+                        </button>
+                        
+                        <div class="explanation" id="explanation-${index}"></div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('exerciseContainer').innerHTML = html;
+        }
+
+        function renderMCQOptions(exercise, index) {
+            return exercise.options.map((opt, optIndex) => `
+                <div class="option" onclick="selectOption(this, ${index}, ${optIndex})">
+                    <input type="radio" name="q${index}" id="q${index}opt${optIndex}">
+                    <label for="q${index}opt${optIndex}">${String.fromCharCode(65 + optIndex)}. ${opt}</label>
+                </div>
+            `).join('');
+        }
+
+        function renderTrueFalseOptions(exercise, index) {
+            return `
+                <div class="option" onclick="selectOption(this, ${index}, true)">
+                    <input type="radio" name="q${index}" id="q${index}true">
+                    <label for="q${index}true">Đúng</label>
+                </div>
+                <div class="option" onclick="selectOption(this, ${index}, false)">
+                    <input type="radio" name="q${index}" id="q${index}false">
+                    <label for="q${index}false">Sai</label>
+                </div>
+            `;
+        }
+
+        function renderFillBlank(exercise, index) {
+            return `
+                <div class="input-group">
+                    <input type="text" id="fill-${index}" placeholder="Nhập đáp án..." class="form-control">
+                </div>
+            `;
+        }
+
+        function selectOption(element, questionIndex, optionIndex) {
+            // Xóa selection khỏi tất cả options của câu này
+            document.querySelectorAll(`#ex-${questionIndex} .option`).forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Thêm selection cho option được chọn
+            element.classList.add('selected');
+            
+            // Lưu câu trả lời
+            quizAnswers[questionIndex] = optionIndex;
+        }
+
+        function checkAnswer(questionIndex, lessonId) {
+            const exercise = exercises[lessonId][questionIndex];
+            const explanationDiv = document.getElementById(`explanation-${questionIndex}`);
+            
+            let isCorrect = false;
+            let userAnswer = quizAnswers[questionIndex];
+            
+            if (exercise.type === 'mcq') {
+                isCorrect = userAnswer === exercise.correct;
+            } else if (exercise.type === 'truefalse') {
+                isCorrect = userAnswer === exercise.correct;
+            } else if (exercise.type === 'fillblank') {
+                const userInput = document.getElementById(`fill-${questionIndex}`).value.trim().toLowerCase();
+                isCorrect = userInput === exercise.correct.toLowerCase();
+            }
+            
+            // Hiển thị giải thích
+            explanationDiv.innerHTML = `
+                <strong>${isCorrect ? '✅ Đúng!' : '❌ Sai!'}</strong>
+                <p>${exercise.explanation}</p>
+                ${!isCorrect ? `<p><strong>Đáp án đúng:</strong> ${getCorrectAnswerText(exercise)}</p>` : ''}
+            `;
+            explanationDiv.style.display = 'block';
+            
+            // Thêm điểm nếu đúng
+            if (isCorrect && !exercise.completed) {
+                userData.points += 10;
+                exercise.completed = true;
+                updateDashboard();
+            }
+        }
+
+        function getCorrectAnswerText(exercise) {
+            if (exercise.type === 'mcq') {
+                return exercise.options[exercise.correct];
+            } else if (exercise.type === 'truefalse') {
+                return exercise.correct ? 'Đúng' : 'Sai';
+            } else {
+                return exercise.correct;
+            }
+        }
+
+        function loadRandomExercise() {
+            const lessonKeys = Object.keys(exercises);
+            const randomLesson = lessonKeys[Math.floor(Math.random() * lessonKeys.length)];
+            loadExercise(randomLesson);
+        }
+
+        function loadLessonExercises(lessonId) {
+            const lessonNum = lessonId.replace('lesson', 'bai');
+            loadExercise(lessonNum);
+        }
+
+        // ===== HỆ THỐNG KIỂM TRA =====
+        function loadQuizzes() {
+            quizzes = {
+                lesson1: {
+                    title: "Kiểm tra Bài 1: Giới thiệu Sáng tạo số",
+                    questions: [
+                        {
+                            id: 1,
+                            question: "Sáng tạo số khác với sáng tạo thông thường ở điểm nào?",
+                            options: ["Dùng giấy bút", "Dùng nguyên liệu thiên nhiên", "Dùng công nghệ số", "Dùng màu vẽ"],
+                            correct: 2,
+                            points: 1
+                        },
+                        {
+                            id: 2,
+                            question: "Ứng dụng nào sau đây là ví dụ về Kiến tạo xanh?",
+                            options: ["Game bắn súng", "Ứng dụng đếm bước chân", "App tìm điểm tái chế rác", "Mạng xã hội"],
+                            correct: 2,
+                            points: 1
+                        }
+                        // Thêm các câu hỏi khác...
+                    ],
+                    timeLimit: 30, // phút
+                    totalPoints: 20
+                },
+                midterm: {
+                    title: "Kiểm tra giữa kỳ - Bài 1-7",
+                    questions: [],
+                    timeLimit: 60,
+                    totalPoints: 35
+                },
+                final: {
+                    title: "Kiểm tra cuối kỳ - Toàn khóa",
+                    questions: [],
+                    timeLimit: 90,
+                    totalPoints: 40
+                }
+            };
+        }
+
+        function startQuiz(quizId) {
+            currentQuiz = quizId;
+            quizAnswers = [];
+            
+            document.querySelector('.quiz-types').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('quizResults').classList.add('hidden');
+            
+            const quiz = quizzes[quizId];
+            let html = `
+                <div class="quiz-header">
+                    <h2>${quiz.title}</h2>
+                    <div class="timer">⏱️ Thời gian: <span id="quizTimer">${quiz.timeLimit}:00</span></div>
+                </div>
+                
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">Câu <span id="currentQuestion">1</span>/<span id="totalQuestions">${quiz.questions.length}</span></div>
+                </div>
+                
+                <div id="quizQuestions"></div>
+                
+                <div class="navigation-buttons">
+                    <button class="btn btn-outline" onclick="prevQuestion()">
+                        <i class="fas fa-arrow-left"></i> Câu trước
+                    </button>
+                    <button class="btn btn-primary" onclick="submitQuiz()">
+                        <i class="fas fa-paper-plane"></i> Nộp bài
+                    </button>
+                    <button class="btn btn-outline" onclick="nextQuestion()">
+                        Câu sau <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('quizContainer').innerHTML = html;
+            
+            // Bắt đầu đếm ngược
+            quizTimeLeft = quiz.timeLimit * 60;
+            startTimer();
+            
+            // Hiển thị câu hỏi đầu tiên
+            showQuestion(0);
+        }
+
+        function showQuestion(index) {
+            const quiz = quizzes[currentQuiz];
+            if (index < 0 || index >= quiz.questions.length) return;
+            
+            const question = quiz.questions[index];
+            let html = `
+                <div class="exercise-container">
+                    <div class="question">
+                        <h4>Câu ${index + 1}: ${question.question}</h4>
+                    </div>
+                    <div class="options">
+            `;
+            
+            question.options.forEach((option, optIndex) => {
+                const isSelected = quizAnswers[index] === optIndex;
+                html += `
+                    <div class="option ${isSelected ? 'selected' : ''}" onclick="selectQuizOption(${index}, ${optIndex})">
+                        <input type="radio" name="quizQ${index}" id="quizQ${index}opt${optIndex}" ${isSelected ? 'checked' : ''}>
+                        <label for="quizQ${index}opt${optIndex}">${String.fromCharCode(65 + optIndex)}. ${option}</label>
+                    </div>
+                `;
+            });
+            
+            html += `</div></div>`;
+            
+            document.getElementById('quizQuestions').innerHTML = html;
+            document.getElementById('currentQuestion').textContent = index + 1;
+            
+            // Cập nhật thanh tiến độ
+            const progress = ((index + 1) / quiz.questions.length) * 100;
+            document.getElementById('quizProgress').style.width = progress + '%';
+        }
+
+        function selectQuizOption(questionIndex, optionIndex) {
+            quizAnswers[questionIndex] = optionIndex;
+            
+            // Cập nhật giao diện
+            document.querySelectorAll(`#quizQuestions .option`).forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+        }
+
+        function nextQuestion() {
+            const currentIndex = parseInt(document.getElementById('currentQuestion').textContent) - 1;
+            const totalQuestions = quizzes[currentQuiz].questions.length;
+            
+            if (currentIndex < totalQuestions - 1) {
+                showQuestion(currentIndex + 1);
+            }
+        }
+
+        function prevQuestion() {
+            const currentIndex = parseInt(document.getElementById('currentQuestion').textContent) - 1;
+            
+            if (currentIndex > 0) {
+                showQuestion(currentIndex - 1);
+            }
+        }
+
+        function startTimer() {
+            clearInterval(quizTimer);
+            
+            quizTimer = setInterval(() => {
+                quizTimeLeft--;
+                
+                const minutes = Math.floor(quizTimeLeft / 60);
+                const seconds = quizTimeLeft % 60;
+                
+                document.getElementById('quizTimer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (quizTimeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function submitQuiz() {
+            clearInterval(quizTimer);
+            
+            const quiz = quizzes[currentQuiz];
+            let score = 0;
+            let correctAnswers = 0;
+            
+            quiz.questions.forEach((question, index) => {
+                if (quizAnswers[index] === question.correct) {
+                    score += question.points;
+                    correctAnswers++;
+                }
+            });
+            
+            const percentage = (score / quiz.totalPoints) * 100;
+            
+            // Thêm điểm cho user
+            const pointsEarned = Math.floor(percentage * 2); // Tỉ lệ điểm xanh
+            userData.points += pointsEarned;
+            
+            // Lưu điểm bài kiểm tra
+            if (!userData.scores[currentQuiz]) {
+                userData.scores[currentQuiz] = [];
+            }
+            userData.scores[currentQuiz].push({
+                score: score,
+                total: quiz.totalPoints,
+                percentage: percentage,
+                date: new Date().toISOString()
+            });
+            
+            // Cập nhật dashboard
+            updateDashboard();
+            saveUserData();
+            
+            // Hiển thị kết quả
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.getElementById('quizResults').classList.remove('hidden');
+            
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('greenPointsEarned').textContent = `+${pointsEarned}`;
+            
+            let resultMessage = '';
+            if (percentage >= 90) {
+                resultMessage = "🎉 Xuất sắc! Bạn đã nắm vững kiến thức!";
+            } else if (percentage >= 70) {
+                resultMessage = "👍 Tốt! Tiếp tục phát huy nhé!";
+            } else if (percentage >= 50) {
+                resultMessage = "✅ Đạt yêu cầu! Cần ôn tập thêm!";
+            } else {
+                resultMessage = "💪 Cần cố gắng! Hãy học lại bài nhé!";
+            }
+            
+            document.getElementById('resultMessage').textContent = resultMessage;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quizResults').classList.add('hidden');
+            document.querySelector('.quiz-types').classList.remove('hidden');
+        }
+
+        // ===== HỆ THỐNG HUY HIỆU =====
+        function renderBadges() {
+            const badges = [
+                { id: 1, name: "Seed Planter", icon: "fas fa-seedling", description: "Bắt đầu hành trình", minPoints: 0 },
+                { id: 2, name: "Green Explorer", icon: "fas fa-binoculars", description: "Hoàn thành 5 bài học", minPoints: 500 },
+                { id: 3, name: "Eco Warrior", icon: "fas fa-shield-alt", description: "Hoàn thành 10 bài học", minPoints: 1500 },
+                { id: 4, name: "Digital Creator", icon: "fas fa-laptop-code", description: "Tạo 3 dự án số", minPoints: 2500 },
+                { id: 5, name: "Green Hero", icon: "fas fa-medal", description: "Đạt 3000 điểm", minPoints: 3000 },
+                { id: 6, name: "Sustainability Master", icon: "fas fa-crown", description: "Hoàn thành toàn khóa", minPoints: 5000 }
+            ];
+            
+            const badgesList = document.getElementById('badgesList');
+            badgesList.innerHTML = '';
+            
+            badges.forEach(badge => {
+                const hasBadge = userData.points >= badge.minPoints;
+                const badgeDiv = document.createElement('div');
+                badgeDiv.className = `badge ${hasBadge ? '' : 'locked'}`;
+                badgeDiv.innerHTML = `
+                    <i class="${badge.icon}"></i>
+                    <h4>${badge.name}</h4>
+                    <p>${badge.description}</p>
+                    ${hasBadge ? '<span class="badge-unlocked">✅ Đã mở khóa</span>' : 
+                                 `<span class="badge-locked">🔒 Cần ${badge.minPoints} điểm</span>`}
+                `;
+                badgesList.appendChild(badgeDiv);
+            });
+        }
+
+        function updateBadges() {
+            const oldBadges = [...userData.badges];
+            
+            // Kiểm tra và thêm badge mới
+            if (userData.points >= 5000 && !userData.badges.includes("Sustainability Master")) {
+                userData.badges.push("Sustainability Master");
+            } else if (userData.points >= 3000 && !userData.badges.includes("Green Hero")) {
+                userData.badges.push("Green Hero");
+            } else if (userData.points >= 1500 && !userData.badges.includes("Eco Warrior")) {
+                userData.badges.push("Eco Warrior");
+            }
+            
+            // Cập nhật badge hiện tại
+            const currentBadge = userData.badges[userData.badges.length - 1];
+            document.getElementById('currentBadge').textContent = currentBadge;
+            
+            // Nếu có badge mới, thông báo
+            if (userData.badges.length > oldBadges.length) {
+                alert(`🎊 Chúc mừng! Bạn đã nhận được huy hiệu mới: ${currentBadge}!`);
+                renderBadges();
+            }
+        }
+
+        // ===== CẬP NHẬT DASHBOARD =====
+        function updateDashboard() {
+            // Cập nhật điểm
+            document.getElementById('totalPoints').textContent = userData.points;
+            
+            // Cập nhật bài học đã hoàn thành
+            const completedCount = userData.completedLessons.length;
+            document.getElementById('completedLessons').textContent = `${completedCount}/15`;
+            
+            // Cập nhật điểm trung bình
+            const avgScore = calculateAverageScore();
+            document.getElementById('averageScore').textContent = `${avgScore}%`;
+            
+            // Cập nhật tiến độ
+            const progress = (completedCount / 15) * 100;
+            document.getElementById('courseProgress').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `${Math.round(progress)}% hoàn thành`;
+            
+            // Cập nhật thời gian học
+            document.getElementById('studyTime').textContent = `${userData.studyTime}h`;
+        }
+
+        function calculateAverageScore() {
+            let totalScores = 0;
+            let count = 0;
+            
+            for (const quizScores of Object.values(userData.scores)) {
+                quizScores.forEach(score => {
+                    totalScores += score.percentage;
+                    count++;
+                });
+            }
+            
+            return count > 0 ? Math.round(totalScores / count) : 0;
+        }
+
+        // ===== ECOBOT CHATBOT =====
+        function toggleChatbot() {
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            chatbotWindow.classList.toggle('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                // Thêm tin nhắn người dùng
+                addMessage(message, 'user');
+                input.value = '';
+                
+                // Xử lý tin nhắn và trả lời
+                setTimeout(() => {
+                    const response = getBotResponse(message);
+                    addMessage(response, 'bot');
+                }, 500);
+            }
+        }
+
+        function handleChatInput(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function addMessage(text, sender) {
+            const chatBody = document.getElementById('chatBody');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            messageDiv.textContent = text;
+            chatBody.appendChild(messageDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function getBotResponse(message) {
+            const msg = message.toLowerCase();
+            
+            if (msg.includes('xin chào') || msg.includes('hello')) {
+                return "Xin chào! Tôi là EcoBot, trợ lý học tập của bạn. Tôi có thể giúp gì cho bạn?";
+            } else if (msg.includes('sáng tạo số') || msg.includes('kiến tạo xanh')) {
+                return "Sáng tạo số là dùng công nghệ để tạo giải pháp mới. Kiến tạo xanh là áp dụng những giải pháp đó để bảo vệ môi trường!";
+            } else if (msg.includes('bài tập') || msg.includes('exercise')) {
+                return "Hãy thử làm bài tập trong mục 'Bài Tập'! Nếu gặp khó khăn, hãy đọc lại lý thuyết và thử từng bước nhỏ.";
+            } else if (msg.includes('điểm') || msg.includes('điểm xanh')) {
+                return `Bạn hiện có ${userData.points} Điểm Xanh. Tiếp tục học tập để nhận thêm điểm nhé!`;
+            } else if (msg.includes('huy hiệu') || msg.includes('badge')) {
+                return `Bạn đang có huy hiệu: ${userData.badges.join(', ')}. Thu thập đủ 5000 điểm để nhận huy hiệu cao nhất!`;
+            } else if (msg.includes('cảm ơn') || msg.includes('thanks')) {
+                return "Không có gì! Chúc bạn học tập vui vẻ và hiệu quả! 🌱";
+            } else {
+                return "Tôi có thể giúp bạn giải thích bài học, gợi ý làm bài tập, hoặc cung cấp thông tin về khóa học 'Sáng tạo số - Kiến tạo xanh'!";
+            }
+        }
+
+        // ===== EXPORT/IMPORT DỮ LIỆU =====
+        function exportUserData() {
+            const dataStr = JSON.stringify(userData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `ecolearn-data-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+
+        function importUserData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    userData = importedData;
+                    saveUserData();
+                    initializeSystem();
+                    updateDashboard();
+                    renderBadges();
+                    alert('✅ Đã khôi phục dữ liệu thành công!');
+                } catch (error) {
+                    alert('❌ File không hợp lệ!');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ===== THÊM TÍNH NĂNG XUẤT/IMPORT =====
+        document.body.innerHTML += `
+            <div style="position: fixed; bottom: 20px; left: 20px; z-index: 1000;">
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-primary" onclick="exportUserData()" style="font-size: 0.8rem; padding: 8px 15px;">
+                        <i class="fas fa-download"></i> Xuất dữ liệu
+                    </button>
+                    <label class="btn btn-secondary" style="font-size: 0.8rem; padding: 8px 15px; cursor: pointer;">
+                        <i class="fas fa-upload"></i> Nhập dữ liệu
+                        <input type="file" accept=".json" style="display: none;" onchange="importUserData(event)">
+                    </label>
+                </div>
+            </div>
+        `;
+    </script>
+</body>
+</html>
